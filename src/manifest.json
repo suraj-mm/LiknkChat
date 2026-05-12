@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "LinkChat",
+  "version": "1.0.0",
+  "description": "Cross-LLM Conversation Continuity Extension",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://www.perplexity.ai/*"
+      ],
+      "js": ["src/content/overlay.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://chatgpt.com/*",
+    "*://claude.ai/*",
+    "*://gemini.google.com/*",
+    "*://www.perplexity.ai/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*.css", "assets/*.js", "assets/*.svg"],
+      "matches": [
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*",
+        "*://www.perplexity.ai/*"
+      ]
+    }
+  ]
+}
